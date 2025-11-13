@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoommateFinder - Connect with Compatible Roommates</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Auth Pages -->
+    <div id="auth-pages">
+        <!-- Login Page -->
+        <section id="login-page" class="page active">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <div class="auth-logo">
+                            <i class="fas fa-home"></i>
+                            <span>RoommateFinder</span>
+                        </div>
+                        <h2 class="auth-title">Welcome Back</h2>
+                        <p class="auth-subtitle">Sign in to your account</p>
+                    </div>
+                    
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email Address</label>
+                            <input type="email" id="login-email" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" placeholder="Enter your password" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-block">Sign In</button>
+                        </div>
+                        
+                        <div class="auth-footer">
+                            <p>Don't have an account? <a href="#" class="auth-link" id="go-to-register">Sign Up</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Register Page -->
+        <section id="register-page" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <div class="auth-logo">
+                            <i class="fas fa-home"></i>
+                            <span>RoommateFinder</span>
+                        </div>
+                        <h2 class="auth-title">Create Account</h2>
+                        <p class="auth-subtitle">Sign up to find your perfect roommate</p>
+                    </div>
+                    
+                    <form id="register-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="register-firstname">First Name</label>
+                                <input type="text" id="register-firstname" placeholder="First name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-lastname">Last Name</label>
+                                <input type="text" id="register-lastname" placeholder="Last name" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-email">Email Address</label>
+                            <input type="email" id="register-email" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-phone">Phone Number</label>
+                            <input type="tel" id="register-phone" placeholder="Enter your phone number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" placeholder="Create a password" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-confirm-password">Confirm Password</label>
+                            <input type="password" id="register-confirm-password" placeholder="Confirm your password" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-block">Create Account</button>
+                        </div>
+                        
+                        <div class="auth-footer">
+                            <p>Already have an account? <a href="#" class="auth-link" id="go-to-login">Sign In</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-home"></i>
+                        <span>RoommateFinder</span>
+                    </div>
+                    
+                    <!-- Desktop Navigation -->
+                    <nav class="desktop-nav">
+                        <ul>
+                            <li><a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                            <li><a href="#" class="nav-link" data-page="matches"><i class="fas fa-heart"></i> Matches</a></li>
+                            <li><a href="#" class="nav-link" data-page="posts"><i class="fas fa-list"></i> My Posts</a></li>
+                            <li><a href="#" class="nav-link" data-page="messages">
+                                <i class="fas fa-comments"></i> Messages
+                                <span class="notification-badge" id="message-counter" style="display: none;">0</span>
+                            </a></li>
+                            <li><a href="#" class="nav-link" data-page="notifications">
+                                <i class="fas fa-bell"></i> Notifications
+                                <span class="notification-badge" id="notification-counter" style="display: none;">0</span>
+                            </a></li>
+                            <li><a href="#" class="nav-link" data-page="saved"><i class="fas fa-bookmark"></i> Saved</a></li>
+                            <li><a href="#" class="nav-link" data-page="settings"><i class="fas fa-cog"></i> Settings</a></li>
+                        </ul>
+                    </nav>
+                    
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu -->
+                <div class="mobile-menu" id="mobile-menu">
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="matches"><i class="fas fa-heart"></i> Matches</a></li>
+                        <li><a href="#" class="nav-link" data-page="posts"><i class="fas fa-list"></i> My Posts</a></li>
+                        <li><a href="#" class="nav-link" data-page="messages">
+                            <i class="fas fa-comments"></i> Messages
+                            <span class="notification-badge" id="mobile-message-counter" style="display: none;">0</span>
+                        </a></li>
+                        <li><a href="#" class="nav-link" data-page="notifications">
+                            <i class="fas fa-bell"></i> Notifications
+                            <span class="notification-badge" id="mobile-notification-counter" style="display: none;">0</span>
+                        </a></li>
+                        <li><a href="#" class="nav-link" data-page="saved"><i class="fas fa-bookmark"></i> Saved</a></li>
+                        <li><a href="#" class="nav-link" data-page="settings"><i class="fas fa-cog"></i> Settings</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <div class="container">
+                <!-- Home Page -->
+                <section id="home" class="page active">
+                    <div class="user-welcome">
+                        <div class="user-avatar" id="home-avatar"></div>
+                        <div>
+                            <h2 id="welcome-message">Welcome back!</h2>
+                            <p>Find your perfect roommate match</p>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <div class="action-card">
+                            <i class="fas fa-plus-circle"></i>
+                            <h3>Create New Post</h3>
+                            <p>Looking for a roommate? Create a post</p>
+                            <button class="btn btn-block" id="new-post-btn">New Post</button>
+                        </div>
+                        <div class="action-card">
+                            <i class="fas fa-bookmark"></i>
+                            <h3>Saved Profiles</h3>
+                            <p>View your saved roommate profiles</p>
+                            <button class="btn btn-outline btn-block" id="saved-profiles-btn">View Saved</button>
+                        </div>
+                        <div class="action-card">
+                            <i class="fas fa-filter"></i>
+                            <h3>Quick Filter</h3>
+                            <p>Filter by location, budget, or preferences</p>
+                            <button class="btn btn-outline btn-block" id="quick-filter-btn">Apply Filters</button>
+                        </div>
+                    </div>
+                    
+                    <div class="search-container">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="search-input" placeholder="Search for roommates by location, budget, or preferences...">
+                        </div>
+                        <button class="btn" id="search-btn"><i class="fas fa-search"></i> Search</button>
+                    </div>
+                    
+                    <div class="filter-container">
+                        <div class="filter-item active" data-filter="all">All</div>
+                        <div class="filter-item" data-filter="near-university">Near University</div>
+                        <div class="filter-item" data-filter="budget-300,000-400,000">Ugx300,000-400,000</div>
+                        <div class="filter-item" data-filter="quiet">Quiet</div>
+                        <div class="filter-item" data-filter="tidy">Very Tidy</div>
+                        <div class="filter-item" data-filter="non-smoker">Non-smoker</div>
+                    </div>
+                    
+                    <h2 style="margin-bottom: 20px;">Recommended Roommates</h2>
+                    <div class="post-grid" id="post-grid">
+                        <!-- Posts will be dynamically loaded here -->
+                    </div>
+                </section>
+
+                <!-- Matches Page -->
+                <section id="matches" class="page">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Your Top Matches</h2>
+                        </div>
+                        <p>These are posts you've contacted or shown interest in</p>
+                        
+                        <div class="matches-grid" id="top-matches-grid">
+                            <!-- Top matches will be dynamically loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Most Viewed Posts</h2>
+                        </div>
+                        <p>Posts you've viewed multiple times</p>
+                        
+                        <div class="matches-grid" id="viewed-posts-grid">
+                            <!-- Most viewed posts will be dynamically loaded here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Posts Page -->
+                <section id="posts" class="page">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">My Posts</h2>
+                            <button class="btn" id="create-post-btn"><i class="fas fa-plus"></i> Create New Post</button>
+                        </div>
+                        
+                        <div class="posts-list" id="user-posts-list">
+                            <!-- User posts will be dynamically loaded here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Messages Page -->
+                <section id="messages" class="page">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Messages</h2>
+                            <button class="btn" id="new-chat-btn"><i class="fas fa-plus"></i> Start New Chat</button>
+                        </div>
+                        
+                        <div class="conversations-list" id="conversations-list">
+                            <!-- Conversations will be dynamically loaded here -->
+                        </div>
+                        
+                        <div class="chat-container" id="chat-container">
+                            <div class="chat-header" id="chat-header">
+                                <div class="conversation-avatar" id="chat-avatar"></div>
+                                <div>
+                                    <div class="conversation-name" id="chat-name">Select a conversation</div>
+                                    <div style="font-size: 0.8rem; color: var(--gray);" id="chat-status"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-messages" id="chat-messages">
+                                <div class="message received" id="default-message">
+                                    Select a conversation to start messaging
+                                    <div class="message-time">Just now</div>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-input">
+                                <input type="text" id="message-input" placeholder="Type your message..." disabled>
+                                <button class="btn" id="send-message-btn" disabled><i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Notifications Page -->
+                <section id="notifications" class="page">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Notifications</h2>
+                            <button class="btn btn-outline" id="mark-all-read-btn"><i class="fas fa-check-double"></i> Mark All as Read</button>
+                        </div>
+                        <ul class="notification-list" id="notification-list">
+                            <!-- Notifications will be dynamically loaded here -->
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Saved Profiles Page -->
+                <section id="saved" class="page">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Saved Profiles</h2>
+                        </div>
+                        
+                        <div id="saved-profiles-content">
+                            <!-- Saved profiles will be dynamically loaded here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Page -->
+                <section id="settings" class="page">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Settings</h2>
+                        </div>
+                        
+                        <div class="settings-nav">
+                            <div class="settings-tab active" data-tab="profile">Profile</div>
+                            <div class="settings-tab" data-tab="appearance">Appearance</div>
+                            <div class="settings-tab" data-tab="privacy">Privacy</div>
+                            <div class="settings-tab" data-tab="help">Help & Feedback</div>
+                        </div>
+                        
+                        <!-- Profile Settings -->
+                        <div id="profile-settings" class="settings-section active">
+                            <h3 style="margin-bottom: 20px;">Profile Settings</h3>
+                            
+                            <div class="image-upload">
+                                <div class="image-preview" id="profile-image-preview"></div>
+                                <input type="file" id="profile-image-input" accept="image/*" style="display: none;">
+                                <button class="btn btn-outline" id="change-photo-btn"><i class="fas fa-camera"></i> Change Photo</button>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="full-name">Full Name</label>
+                                    <input type="text" id="full-name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="username">Username</label>
+                                    <input type="text" id="username">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone">
+                                </div>
+                                <div class="form-group">
+                                    <label for="location">Location</label>
+                                    <input type="text" id="location">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bio">Bio</label>
+                                <textarea id="bio" rows="4" placeholder="Tell potential roommates about yourself..."></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="budget">Budget</label>
+                                    <select id="budget">
+                                        <option value="Ugx100,000-200,000">Ugx100,000-200,000</option>
+                                        <option value="Ugx300,000-400,000">Ugx300,000-400,000</option>
+                                        <option value="Ugx500,000-600,000">Ugx500,000-600,000</option>
+                                        <option value="Ugx600,000+">Ugx600,000+</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="sleep">Sleep Schedule</label>
+                                    <select id="sleep">
+                                        <option value="Early (9pm-5am)">Early (9pm-5am)</option>
+                                        <option value="Moderate (11pm-7am)">Moderate (11pm-7am)</option>
+                                        <option value="Late (1am-9am)">Late (1am-9am)</option>
+                                        <option value="Variable">Variable</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cleanliness">Cleanliness</label>
+                                    <select id="cleanliness">
+                                        <option value="Very tidy">Very tidy</option>
+                                        <option value="Moderately tidy">Moderately tidy</option>
+                                        <option value="Relaxed about cleaning">Relaxed about cleaning</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="noise">Noise Preference</label>
+                                    <select id="noise">
+                                        <option value="Quiet preferred">Quiet preferred</option>
+                                        <option value="Can tolerate some noise">Can tolerate some noise</option>
+                                        <option value="Noise is fine">Noise is fine</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="guests">Guest Policy</label>
+                                <select id="guests">
+                                    <option value="Occasional visitors okay">Occasional visitors okay</option>
+                                    <option value="Prefer minimal visitors">Prefer minimal visitors</option>
+                                    <option value="No overnight guests">No overnight guests</option>
+                                    <option value="Guests are welcome">Guests are welcome</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button class="btn btn-outline" id="cancel-profile">Cancel</button>
+                                <button class="btn" id="save-profile">Save Changes</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Appearance Settings -->
+                        <div id="appearance-settings" class="settings-section">
+                            <h3 style="margin-bottom: 20px;">Appearance Settings</h3>
+                            
+                            <div class="form-group">
+                                <label for="font-size">Font Size</label>
+                                <select id="font-size">
+                                    <option>Small</option>
+                                    <option selected>Medium</option>
+                                    <option>Large</option>
+                                    <option>Extra Large</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="font-family">Font Style</label>
+                                <select id="font-family">
+                                    <option selected>Default (Segoe UI)</option>
+                                    <option>Arial</option>
+                                    <option>Georgia</option>
+                                    <option>Helvetica</option>
+                                    <option>Times New Roman</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button class="btn btn-outline" id="reset-appearance">Reset to Default</button>
+                                <button class="btn" id="save-appearance">Save Changes</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Privacy Settings -->
+                        <div id="privacy-settings" class="settings-section">
+                            <h3 style="margin-bottom: 20px;">Privacy Settings</h3>
+                            
+                            <div class="form-group">
+                                <label for="profile-visibility">Profile Visibility</label>
+                                <select id="profile-visibility">
+                                    <option selected>Public</option>
+                                    <option>Friends Only</option>
+                                    <option>Private</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message-privacy">Who Can Message You</label>
+                                <select id="message-privacy">
+                                    <option selected>Anyone</option>
+                                    <option>Only People I've Contacted</option>
+                                    <option>No One</option>
+                                </select>
+                            </div>
+                            
+                            <h4 style="margin: 25px 0 15px;">Blocked Users</h4>
+                            <div class="blocked-users-list" id="blocked-users-list">
+                                <!-- Blocked users will be dynamically loaded here -->
+                            </div>
+                            
+                            <button class="btn btn-outline" id="block-user-btn" style="margin-top: 15px;"><i class="fas fa-user-slash"></i> Block New User</button>
+                            
+                            <div class="form-actions" style="margin-top: 30px;">
+                                <button class="btn btn-danger" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Help & Feedback -->
+                        <div id="help-settings" class="settings-section">
+                            <h3 style="margin-bottom: 20px;">Help & Feedback</h3>
+                            
+                                <input type="hidden" name="access_key" value="31d0ba10-3d46-4f0a-9ed8-6c64c563f3d8">
+                            <div class="form-group">
+                                <label for="help-topic">Help Topic</label>
+                                <select id="help-topic">
+                                    <option>Account Issues</option>
+                                    <option>Technical Problems</option>
+                                    <option>Payment & Billing</option>
+                                    <option>Safety & Reporting</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="feedback">Your Message</label>
+                                <textarea id="feedback" rows="5" placeholder="Describe your issue or provide feedback..."></textarea>
+                            </div>
+                            
+                            <button class="btn" id="send-feedback-btn">Send Feedback</button>
+
+                            <div style="margin-top: 30px;">
+                                <h4>Frequently Asked Questions</h4>
+                                <div class="card" style="margin-top: 15px;">
+                                    <h5>How do I create a post?</h5>
+                                    <p>Go to the "My Posts" page and click the "Create New Post" button. Fill out the form with your preferences and submit.</p>
+                                </div>
+                                <div class="card" style="margin-top: 15px;">
+                                    <h5>How is compatibility calculated?</h5>
+                                    <p>Compatibility is based on how closely your preferences match with another user's preferences across multiple categories like budget, sleep schedule, cleanliness, etc.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Post Form Modal -->
+        <div class="modal" id="post-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="card-title" id="post-modal-title">Create New Post</h2>
+                    <button class="modal-close" id="post-modal-close">&times;</button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="post-title">Post Title</label>
+                    <input type="text" id="post-title" placeholder="e.g., Looking for roommate in Downtown area">
+                </div>
+                
+                <div class="form-group">
+                    <label for="post-images">Upload Hostel Images</label>
+                    <div class="image-upload-container">
+                        <input type="file" id="post-images" multiple accept="image/*">
+                        <div class="upload-preview" id="image-preview">
+                            <!-- Image previews will be added here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="post-location">Location</label>
+                        <input type="text" id="post-location" placeholder="e.g., Downtown, near University">
+                    </div>
+                    <div class="form-group">
+                        <label for="post-budget">Budget Range</label>
+                        <select id="post-budget">
+                            <option value="Ugx100,000-200,000">Ugx100,000-200,000</option>
+                            <option value="Ugx300,000-400,000">Ugx300,000-400,000</option>
+                            <option value="Ugx500,000-600,000">Ugx500,000-600,000</option>
+                            <option value="Ugx600,000+">Ugx600,000+</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="post-sleep">Sleep Schedule</label>
+                        <select id="post-sleep">
+                            <option value="Early (9pm-5am)">Early (9pm-5am)</option>
+                            <option value="Moderate (11pm-7am)">Moderate (11pm-7am)</option>
+                            <option value="Late (1am-9am)">Late (1am-9am)</option>
+                            <option value="Variable">Variable</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="post-cleanliness">Cleanliness</label>
+                        <select id="post-cleanliness">
+                            <option value="Very tidy">Very tidy</option>
+                            <option value="Moderately tidy">Moderately tidy</option>
+                            <option value="Relaxed about cleaning">Relaxed about cleaning</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="post-noise">Noise Preference</label>
+                        <select id="post-noise">
+                            <option value="Quiet preferred">Quiet preferred</option>
+                            <option value="Can tolerate some noise">Can tolerate some noise</option>
+                            <option value="Noise is fine">Noise is fine</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="post-guests">Guest Policy</label>
+                        <select id="post-guests">
+                            <option value="Occasional visitors okay">Occasional visitors okay</option>
+                            <option value="Prefer minimal visitors">Prefer minimal visitors</option>
+                            <option value="No overnight guests">No overnight guests</option>
+                            <option value="Guests are welcome">Guests are welcome</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="post-description">Description</label>
+                    <textarea id="post-description" rows="4" placeholder="Tell potential roommates about yourself and what you're looking for..."></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn btn-outline" id="cancel-post">Cancel</button>
+                    <button class="btn" id="save-post">Create Post</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form Modal -->
+        <div class="modal" id="contact-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="card-title">Contact Roommate</h2>
+                    <button class="modal-close" id="contact-modal-close">&times;</button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-recipient">Recipient Name</label>
+                    <input type="text" id="contact-recipient" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-your-name">Your Name</label>
+                    <input type="text" id="contact-your-name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-phone">Your Phone Number</label>
+                    <input type="tel" id="contact-phone">
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-email">Your Email</label>
+                    <input type="email" id="contact-email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-message">Your Message</label>
+                    <textarea id="contact-message" rows="5" placeholder="Write your message here..."></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn btn-outline" id="cancel-contact">Cancel</button>
+                    <button class="btn" id="send-contact">Send Message</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comments Modal -->
+        <div class="modal" id="comments-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="card-title">Comments</h2>
+                    <button class="modal-close" id="comments-modal-close">&times;</button>
+                </div>
+                
+                <div class="comments-section" id="comments-section">
+                    <!-- Comments will be dynamically loaded here -->
+                </div>
+                
+                <div class="comment-input">
+                    <input type="text" id="comment-input" placeholder="Write a comment...">
+                    <button class="btn" id="post-comment-btn">Post</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call Modal -->
+        <div class="modal" id="call-modal">
+            <div class="modal-content call-modal">
+                <div class="modal-header">
+                    <h2 class="card-title">Incoming Call</h2>
+                    <button class="modal-close" id="call-modal-close">&times;</button>
+                </div>
+                
+                <div class="call-avatar" id="call-avatar"></div>
+                <div class="call-info">
+                    <h3 id="caller-name">Jamie</h3>
+                    <p>is calling you...</p>
+                </div>
+                
+                <div class="call-actions">
+                    <button class="call-btn call-accept" id="accept-call">
+                        <i class="fas fa-phone"></i>
+                    </button>
+                    <button class="call-btn call-decline" id="decline-call">
+                        <i class="fas fa-phone-slash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Block User Modal -->
+        <div class="modal" id="block-user-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="card-title">Block User</h2>
+                    <button class="modal-close" id="block-user-modal-close">&times;</button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="block-username">Username to Block</label>
+                    <input type="text" id="block-username" placeholder="Enter username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="block-reason">Reason (optional)</label>
+                    <textarea id="block-reason" rows="3" placeholder="Why are you blocking this user?"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn btn-outline" id="cancel-block">Cancel</button>
+                    <button class="btn btn-danger" id="confirm-block">Block User</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start New Chat Modal -->
+        <div class="modal" id="new-chat-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="card-title">Start New Chat</h2>
+                    <button class="modal-close" id="new-chat-modal-close">&times;</button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="user-search">Search Users</label>
+                    <input type="text" id="user-search" placeholder="Search for users...">
+                </div>
+                
+                <div class="users-list" id="users-list">
+                    <!-- Users will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="logo">
+                        <i class="fas fa-home"></i>
+                        <span>RoommateFinder</span>
+                    </div>
+                    <p>Connecting students with compatible roommates since 2025</p>
+                    <div class="footer-links">
+                        <a href="#">About Us</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Help Center</a>
+                    </div>
+                    <div class="copyright">
+                        &copy; 2025 RoommateFinder. All rights reserved.
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
